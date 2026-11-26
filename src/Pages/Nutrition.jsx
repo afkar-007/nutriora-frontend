@@ -122,12 +122,13 @@ function Nutrition() {
   if (!plan) {
     return (
       <>
+      <div className="noPlanDiv">
         <button
           type="button"
           className="nutrition-back-btn"
           onClick={() => navigate("/clientHome")}
         >
-          <i className="bi bi-arrow-left"></i>
+          <i className="bi bi-arrow-left  "></i>
           <span>Back</span>
         </button>
 
@@ -135,6 +136,7 @@ function Nutrition() {
           <i className="bi bi-calendar2-heart"></i>
           <h2>No Diet Plan Yet</h2>
           <p>Your nutritionist has not shared a diet plan yet.</p>
+        </div>
         </div>
       </>
     );

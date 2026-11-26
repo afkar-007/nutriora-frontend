@@ -31,6 +31,8 @@
 
   cursor: pointer;
   transition: all 0.25s ease;
+
+
 }
 
 .nutrition-back-btn i {
@@ -742,6 +744,13 @@
   background: #3f5d46;
 }
 
+
+
+
+
+
+
+
 /* ================================
    TABLET
 ================================ */
@@ -767,6 +776,7 @@
     padding: 22px 25px;
   }
 }
+
 
 /* ================================
    MOBILE
@@ -873,6 +883,15 @@
     align-items: flex-start;
     padding: 20px;
   }
+
+  .nutrition-back-btn{
+      position: relative;
+  top: 20rem;
+  
+  }
+  .noPlanDiv{
+  text-align: center;
+}
 }
 
 /* ================================

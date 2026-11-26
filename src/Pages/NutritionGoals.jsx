@@ -15,15 +15,15 @@ function NutritionGoals() {
   });
 
  
-     useEffect(()=>{
-    const NutritionGoalsGateWay= localStorage.getItem("NutritionGoals")
-    if(NutritionGoalsGateWay==="true"){
-      navigate('/FoodHabits')
-    }
+  //    useEffect(()=>{
+  //   const NutritionGoalsGateWay= localStorage.getItem("NutritionGoals")
+  //   if(NutritionGoalsGateWay==="true"){
+  //     navigate('/FoodHabits')
+  //   }
 
 
 
-  },[])
+  // },[])
 
   
 

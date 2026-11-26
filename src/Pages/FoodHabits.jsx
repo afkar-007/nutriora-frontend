@@ -4,7 +4,7 @@ import "../Styles/FoodHabits.css";
 import { useEffect } from "react";
 import FoodHabitsPost from "../Services/serFoodHabits";
 
-import paws from '../assets/paws.gif'
+import paws from "../assets/paws.gif";
 
 function FoodHabits() {
   const navigate = useNavigate();
@@ -175,18 +175,34 @@ function FoodHabits() {
         return;
       }
 
-      if (!formData.cookingPreference) {
-        setError("Please select How do you usually get your meals?.");
+      if (formData.foodAllergies.length === 0) {
+        setError("Please select allergies or sensitivities.");
         return;
       }
 
       if (
-        formData.foodAllergies.includes("No known allergies") &&
-        formData.foodAllergies.length > 1
+        formData.foodAllergies.includes("Other") &&
+        !formData.otherAllergy.trim()
       ) {
-        setError(
-          'Select either "No known allergies" or your specific allergies.',
-        );
+        setError("Please specify your other allergies or sensitivities");
+        return;
+      }
+
+      if (formData.favoriteCuisines.length === 0) {
+        setError("Please select your cuisines do you enjoy ? ");
+        return;
+      }
+
+      if (
+        formData.favoriteCuisines.includes("Other") &&
+        !formData.otherCuisine.trim()
+      ) {
+        setError("Please specify your other cuisines do you enjoy ? ");
+        return;
+      }
+
+      if (!formData.cookingPreference) {
+        setError("Please select How do you usually get your meals?.");
         return;
       }
 
@@ -246,20 +262,15 @@ function FoodHabits() {
     }
   }
 
-    if (loading) {
-            return (
-              <div className="body-profile-status">
-                <img
-                  src={paws}
-                  alt="Loading..."
-                  className="profile-loading-gif"
-                />
-                <h3>Loading </h3>
-                <p></p>
-              </div>
-            );
-          }
-  
+  if (loading) {
+    return (
+      <div className="body-profile-status">
+        <img src={paws} alt="Loading..." className="profile-loading-gif" />
+        <h3>Loading </h3>
+        <p></p>
+      </div>
+    );
+  }
 
   return (
     <main className="food-page">

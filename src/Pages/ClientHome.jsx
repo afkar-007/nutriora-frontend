@@ -57,6 +57,34 @@ function ClientHome() {
     
   }, []);
 
+
+  async function blockUser(e) {
+
+      e.preventDefault();
+    localStorage.removeItem("userLoggedIn");
+    localStorage.removeItem("id");
+    localStorage.removeItem("token");
+    localStorage.removeItem("role");
+    localStorage.removeItem("homePage");
+    localStorage.removeItem("AdminLogin")
+    
+  const login = localStorage.getItem("homePage");
+  
+  
+
+    
+    
+    
+
+    navigate("/");
+
+
+    
+  }
+
+
+
+
   async function getUserDetails() {
     try {
       setLoading(true)
@@ -114,10 +142,10 @@ function ClientHome() {
     if (!profileData) {
     return (
       <>
-        {/* <Link to="/">
+        <Link onClick={(e)=>blockUser(e)} to="/">
           <i className="bi bi-arrow-left" />
-          Back to Home
-        </Link> */}
+          Back to Login
+        </Link>
 
         <div className="client-profile-status">Something went wrong...</div>
       </>

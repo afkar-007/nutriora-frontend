@@ -34,12 +34,12 @@ function Lifestyle() {
     urinationFrequency:""
   });
 
-  useEffect(() => {
-    const ClientHomeGateWay = localStorage.getItem("ClientHome");
-    if (ClientHomeGateWay === "true") {
-      navigate("/clientHome");
-    }
-  }, []);
+  // useEffect(() => {
+  //   const ClientHomeGateWay = localStorage.getItem("ClientHome");
+  //   if (ClientHomeGateWay === "true") {
+  //     navigate("/clientHome");
+  //   }
+  // }, []);
 
   const [error, setError] = useState("");
 
@@ -158,50 +158,126 @@ function Lifestyle() {
 
       e.preventDefault();
 
-      if (
-        formData.sleepHours === "" ||
-        formData.waterIntake === "" ||
-        formData.exerciseFrequency === "" ||
-        formData.stressLevel === "" ||
-        formData.sleepQuality === "" ||
-        formData.activityLevel === ""
-        // formData.smokingAlcohol === ""
-      ) {
-        setError("Please complete all required fields before continuing.");
+      // if (
+      //   formData.sleepHours === "" ||
+      //   formData.waterIntake === "" ||
+      //   formData.exerciseFrequency === "" ||
+      //   formData.stressLevel === "" ||
+      //   formData.sleepQuality === "" ||
+      //   formData.activityLevel === ""
+      //   // formData.smokingAlcohol === ""
+      // ) {
+      //   setError("Please complete all required fields before continuing.");
+      //   return;
+      // }
+
+
+      
+      if (formData.sleepHours === "") {
+        return setError("Please enter your Average sleep per night ");
+      }
+      if (formData.sleepQuality === "") {
+        setError("please enter your sleep Quality.");
         return;
       }
 
-      if (formData.eatingRoutine === "") {
-        return setError("Please Enter Eating Routine");
+      if (formData.waterIntake === "") {
+        setError("please enter How much water do you drink daily?");
+        return;
       }
 
-      if (
+      if (formData.exerciseFrequency === "") {
+        return setError("Please enter How often do you exercise? ");
+      }
+
+
+      if (formData.exerciseType.length === 0) {
+        return setError("Please enter Activities you usually do ? ");
+      }
+
+      if (formData.stressLevel === "") {
+        return setError("Please enter your current stress level ? ");
+      }
+
+       if (formData.activityLevel === "") {
+        setError("please select daily routine ?");
+        return;
+      }
+
+       if (formData.medicalConditions.length === 0) {
+        return setError("Please enter do you have any existing health conditions ? ");
+      }
+
+
+
+
+
+        if (
         formData.medicalConditions.includes("Other") &&
         !formData.otherMedicalCondition.trim()
       ) {
         setError("Please describe your other health condition.");
         return;
       }
-      if (formData.afford === "") {
-        setError("please Enter your daily budget.");
+
+        if (formData.smokingAlcohol === "") {
+        setError("please enter smoking or alcohol habits .");
         return;
       }
 
-      if (formData.sleepQuality === "") {
-        setError("please Enter your sleep Quality.");
+
+      if (formData.gender === "") {
+        setError("please select gender for period cycle ?");
         return;
       }
 
-      if (formData.smokingAlcohol === "") {
-        setError("please Enter Smoking or alcohol habits .");
+        if (
+        formData.gender ==="Female" &&
+       !formData.periodDuration.trim()
+      ) {
+        setError("Please enter How many days does your menstrual period usually last .");
         return;
       }
+
+
+     
+
+
+
+
+     
+
+
+
+
+     
+      
+      
+
+
+
+      
+
+      
+
+
+     
+     
 
       if(formData.urinationFrequency===""){
 
          setError("please Enter about your urination Frequency .");
         return;
 
+      }
+
+       if (formData.afford === "") {
+        setError("please enter your daily budget.");
+        return;
+      }
+
+      if (formData.eatingRoutine === "") {
+        return setError("Please Enter Eating Routine");
       }
 
       console.log("Lifestyle & Health Background:", formData);
