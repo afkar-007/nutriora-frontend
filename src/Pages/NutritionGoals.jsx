@@ -3,7 +3,7 @@ import { useNavigate } from "react-router-dom";
 import "../Styles/NutritionGoals.css";
 import postNutritionGoals from "../Services/serNutritionGoals";
 
-import paws from '../assets/paws.gif'
+import paws from "../assets/paws.gif";
 function NutritionGoals() {
   const navigate = useNavigate();
 
@@ -14,18 +14,12 @@ function NutritionGoals() {
     challenges: [],
   });
 
- 
-  //    useEffect(()=>{
-  //   const NutritionGoalsGateWay= localStorage.getItem("NutritionGoals")
-  //   if(NutritionGoalsGateWay==="true"){
-  //     navigate('/FoodHabits')
-  //   }
-
-
-
-  // },[])
-
-  
+  useEffect(() => {
+    const NutritionGoalsGateWay = localStorage.getItem("NutritionGoals");
+    if (NutritionGoalsGateWay === "true") {
+      navigate("/FoodHabits");
+    }
+  }, []);
 
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
@@ -98,7 +92,7 @@ function NutritionGoals() {
 
   async function handleSubmit(e) {
     try {
-      setLoading(true)
+      setLoading(true);
       e.preventDefault();
       setError("");
 
@@ -111,8 +105,6 @@ function NutritionGoals() {
         setError("Please select your preferred timeline.");
         return;
       }
-
-      
 
       const id = localStorage.getItem("id");
       const data = {
@@ -133,9 +125,9 @@ function NutritionGoals() {
       }
 
       if (response.ok) {
-        localStorage.setItem("NutritionGoals",true)
-       
-       navigate('/FoodHabits')
+        localStorage.setItem("NutritionGoals", true);
+
+        navigate("/FoodHabits");
       }
     } catch (err) {
       console.log(err.message);
@@ -144,22 +136,15 @@ function NutritionGoals() {
     }
   }
 
-       if (loading) {
-          return (
-            <div className="body-profile-status">
-              <img
-                src={paws}
-                alt="Loading..."
-                className="profile-loading-gif"
-              />
-              <h3>Loading </h3>
-              <p></p>
-            </div>
-          );
-        }
-
-
-
+  if (loading) {
+    return (
+      <div className="body-profile-status">
+        <img src={paws} alt="Loading..." className="profile-loading-gif" />
+        <h3>Loading </h3>
+        <p></p>
+      </div>
+    );
+  }
 
   return (
     <main className="goals-page">
@@ -195,7 +180,7 @@ function NutritionGoals() {
           </p>
         </div>
 
-        <form >
+        <form>
           <div className="goals-section-heading">
             <h2>Choose your primary goal</h2>
             <span>Select one</span>
@@ -324,8 +309,13 @@ function NutritionGoals() {
               Back
             </button> */}
 
-            <button type="submit" className="goals-continue" onClick={(e)=>handleSubmit(e)} disabled={loading}>
-             {loading?"Loading...": "Continue"}
+            <button
+              type="submit"
+              className="goals-continue"
+              onClick={(e) => handleSubmit(e)}
+              disabled={loading}
+            >
+              {loading ? "Loading..." : "Continue"}
               <i className="bi bi-arrow-right"></i>
             </button>
           </footer>

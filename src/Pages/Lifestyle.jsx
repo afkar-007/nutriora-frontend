@@ -4,7 +4,7 @@ import "../Styles/lifestyle.css";
 import LifeStylePost from "../Services/serLifeStyle";
 import { useEffect } from "react";
 
-import paws from '../assets/paws.gif'
+import paws from "../assets/paws.gif";
 
 function Lifestyle() {
   const navigate = useNavigate();
@@ -31,15 +31,15 @@ function Lifestyle() {
     gender: "",
     periodDuration: "",
 
-    urinationFrequency:""
+    urinationFrequency: "",
   });
 
-  // useEffect(() => {
-  //   const ClientHomeGateWay = localStorage.getItem("ClientHome");
-  //   if (ClientHomeGateWay === "true") {
-  //     navigate("/clientHome");
-  //   }
-  // }, []);
+  useEffect(() => {
+    const ClientHomeGateWay = localStorage.getItem("ClientHome");
+    if (ClientHomeGateWay === "true") {
+      navigate("/clientHome");
+    }
+  }, []);
 
   const [error, setError] = useState("");
 
@@ -171,8 +171,6 @@ function Lifestyle() {
       //   return;
       // }
 
-
-      
       if (formData.sleepHours === "") {
         return setError("Please enter your Average sleep per night ");
       }
@@ -190,7 +188,6 @@ function Lifestyle() {
         return setError("Please enter How often do you exercise? ");
       }
 
-
       if (formData.exerciseType.length === 0) {
         return setError("Please enter Activities you usually do ? ");
       }
@@ -199,20 +196,18 @@ function Lifestyle() {
         return setError("Please enter your current stress level ? ");
       }
 
-       if (formData.activityLevel === "") {
+      if (formData.activityLevel === "") {
         setError("please select daily routine ?");
         return;
       }
 
-       if (formData.medicalConditions.length === 0) {
-        return setError("Please enter do you have any existing health conditions ? ");
+      if (formData.medicalConditions.length === 0) {
+        return setError(
+          "Please enter do you have any existing health conditions ? ",
+        );
       }
 
-
-
-
-
-        if (
+      if (
         formData.medicalConditions.includes("Other") &&
         !formData.otherMedicalCondition.trim()
       ) {
@@ -220,58 +215,29 @@ function Lifestyle() {
         return;
       }
 
-        if (formData.smokingAlcohol === "") {
+      if (formData.smokingAlcohol === "") {
         setError("please enter smoking or alcohol habits .");
         return;
       }
-
 
       if (formData.gender === "") {
         setError("please select gender for period cycle ?");
         return;
       }
 
-        if (
-        formData.gender ==="Female" &&
-       !formData.periodDuration.trim()
-      ) {
-        setError("Please enter How many days does your menstrual period usually last .");
+      if (formData.gender === "Female" && !formData.periodDuration.trim()) {
+        setError(
+          "Please enter How many days does your menstrual period usually last .",
+        );
         return;
       }
 
-
-     
-
-
-
-
-     
-
-
-
-
-     
-      
-      
-
-
-
-      
-
-      
-
-
-     
-     
-
-      if(formData.urinationFrequency===""){
-
-         setError("please Enter about your urination Frequency .");
+      if (formData.urinationFrequency === "") {
+        setError("please Enter about your urination Frequency .");
         return;
-
       }
 
-       if (formData.afford === "") {
+      if (formData.afford === "") {
         setError("please enter your daily budget.");
         return;
       }
@@ -301,10 +267,10 @@ function Lifestyle() {
         otherMedicalCondition: formData.otherMedicalCondition,
         afford: formData.afford,
 
-        gender:formData.gender,
-        periodDuration:formData.periodDuration,
+        gender: formData.gender,
+        periodDuration: formData.periodDuration,
 
-        urinationFrequency:formData.urinationFrequency
+        urinationFrequency: formData.urinationFrequency,
       };
 
       const response = await LifeStylePost(data);
@@ -328,21 +294,15 @@ function Lifestyle() {
     }
   }
 
-
-       if (loading) {
-          return (
-            <div className="body-profile-status">
-              <img
-                src={paws}
-                alt="Loading..."
-                className="profile-loading-gif"
-              />
-              <h3>Loading </h3>
-              <p></p>
-            </div>
-          );
-        }
-
+  if (loading) {
+    return (
+      <div className="body-profile-status">
+        <img src={paws} alt="Loading..." className="profile-loading-gif" />
+        <h3>Loading </h3>
+        <p></p>
+      </div>
+    );
+  }
 
   return (
     <main className="lifestyle-page">
@@ -645,11 +605,9 @@ function Lifestyle() {
                   </p>
                 </div>
               </div>
-
               <label className="lifestyle-label">
                 Do you have any existing health conditions?
               </label>
-
               <div className="lifestyle-chip-group">
                 {conditionOptions.map((condition) => (
                   <button
@@ -671,7 +629,6 @@ function Lifestyle() {
                   </button>
                 ))}
               </div>
-
               {/* new  */}
               {formData.medicalConditions.includes("Other") && (
                 <div className="lifestyle-other-condition">
@@ -702,14 +659,12 @@ function Lifestyle() {
                   />
                 </div>
               )}
-
               <label
                 className="lifestyle-label lifestyle-top-spacing"
                 htmlFor="medications"
               >
                 Current medications or supplements
               </label>
-
               <textarea
                 id="medications"
                 name="medications"
@@ -719,14 +674,12 @@ function Lifestyle() {
                 placeholder="share any relevant details..."
                 rows="3"
               />
-
               <label
                 className="lifestyle-label lifestyle-top-spacing"
                 htmlFor="digestiveIssues"
               >
                 Any digestive concerns?
               </label>
-
               <textarea
                 id="digestiveIssues"
                 name="digestiveIssues"
@@ -736,11 +689,9 @@ function Lifestyle() {
                 placeholder="For example, bloating or irregular digestion..."
                 rows="3"
               />
-
               <label className="lifestyle-label lifestyle-top-spacing">
                 Smoking or alcohol habits
               </label>
-
               <div className="lifestyle-option-grid">
                 {[
                   { value: "neither", label: "Neither" },
@@ -766,14 +717,12 @@ function Lifestyle() {
                   </label>
                 ))}
               </div>
-
               <label
                 className="lifestyle-label lifestyle-top-spacing"
                 htmlFor="additionalNotes"
               >
                 Anything else we should know?
               </label>
-
               <textarea
                 id="additionalNotes"
                 name="additionalNotes"
@@ -783,92 +732,75 @@ function Lifestyle() {
                 placeholder="Share any lifestyle details or goals you'd like your nutritionist to understand..."
                 rows="4"
               />
-
-
-                <label
+              <label
                 className="lifestyle-label lifestyle-top-spacing"
                 htmlFor=""
               >
-               Period Cycle
+                Period Cycle
               </label>
+              <div className="gender-options">
+                <button
+                  type="button"
+                  className={formData.gender === "Male" ? "active" : ""}
+                  onClick={() =>
+                    setFormData({
+                      ...formData,
+                      gender: "Male",
+                      periodDuration: "",
+                    })
+                  }
+                >
+                  Male
+                </button>
 
-                
-                <div className="gender-options">
-  <button
-    type="button"
-    className={formData.gender === "Male" ? "active" : ""}
-    onClick={() =>
-      setFormData({ ...formData, gender: "Male", periodDuration: "" })
-    }
-  >
-    Male
-  </button>
+                <button
+                  type="button"
+                  className={formData.gender === "Female" ? "active" : ""}
+                  onClick={() => setFormData({ ...formData, gender: "Female" })}
+                >
+                  Female
+                </button>
+              </div>
+              {formData.gender === "Female" && (
+                <div className="lifestyle-other-condition">
+                  <label htmlFor="periodDuration">
+                    How many days does your menstrual period usually last?
+                  </label>
 
-  <button
-    type="button"
-    className={formData.gender === "Female" ? "active" : ""}
-    onClick={() =>
-      setFormData({ ...formData, gender: "Female" })
-    }
-  >
-    Female
-  </button>
-</div>
-
-
-{formData.gender === "Female" && (
-  <div className="lifestyle-other-condition">
-    <label htmlFor="periodDuration">
-      How many days does your menstrual period usually last?
-    </label>
-
-    <input
-      type="number"
-      id="periodDuration"
-      name="periodDuration"
-      value={formData.periodDuration}
-      onChange={handleChange}
-      placeholder="Enter number of days (e.g. 5)"
-      min="1"
-      max="15"
-    />
-    <small>Enter the usual number of days your period lasts.</small>
-  </div>
-)}
-
-<br /> <br />
-
-
-
-
-
-
-<div className="urination-section">
-
-  <div className="urination-card">
-    <label>How frequently do you urinate during the day?</label>
-    <select
-  name="urinationFrequency"
-  value={formData.urinationFrequency}
-  onChange={handleChange}
->
-  <option value="">Select frequency</option>
-  <option value="1-3 times">1–3 times</option>
-  <option value="4-6 times">4–6 times</option>
-  <option value="7-9 times">7–9 times</option>
-  <option value="10 or more times">10 or more times</option>
-  <option value="Not sure">Not sure</option>
-</select>
-
-  </div>
-
- 
-
-</div>
-<br /> <br />
-
-
-
+                  <input
+                    type="number"
+                    id="periodDuration"
+                    name="periodDuration"
+                    value={formData.periodDuration}
+                    onChange={handleChange}
+                    placeholder="Enter number of days (e.g. 5)"
+                    min="1"
+                    max="15"
+                  />
+                  <small>
+                    Enter the usual number of days your period lasts.
+                  </small>
+                </div>
+              )}
+              <br /> <br />
+              <div className="urination-section">
+                <div className="urination-card">
+                  <label>How frequently do you urinate during the day?</label>
+                  <select
+                    name="urinationFrequency"
+                    value={formData.urinationFrequency}
+                    onChange={handleChange}
+                  >
+                    <option value="">Select frequency</option>
+                    <option value="1-3 times">1–3 times</option>
+                    <option value="4-6 times">4–6 times</option>
+                    <option value="7-9 times">7–9 times</option>
+                    <option value="10 or more times">10 or more times</option>
+                    <option value="Not sure">Not sure</option>
+                  </select>
+                </div>
+              </div>
+              <br /> <br />
               <div className="dailyBudgetDiv">
                 <label>Daily Food Budget (₹)</label>
 
@@ -881,14 +813,12 @@ function Lifestyle() {
                   min="1"
                 />
               </div>
-
               <label
                 className="lifestyle-label lifestyle-top-spacing"
                 htmlFor="eatingRoutine"
               >
                 Tell About Your Eating Routine
               </label>
-
               <textarea
                 id="eatingRoutine"
                 name="eatingRoutine"
