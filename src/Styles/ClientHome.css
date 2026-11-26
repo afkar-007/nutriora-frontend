@@ -734,6 +734,24 @@
   font-style: italic;
 }
 
+.BacktoLogin{
+  color: black;
+  text-decoration: none;
+  position: absolute;
+  
+  background-color: #263b2d;
+  padding: 1rem;
+  border-radius: 10px;
+ margin-top: 1rem;
+
+  
+}
+
+.BacktoLogin:hover{
+  color: white;
+}
+
+
 /* ================================
    ANIMATIONS
 ================================ */
@@ -954,6 +972,15 @@
     flex-direction: column;
     gap: 10px;
   }
+  .BacktoLogin{
+    left: 9rem;
+    top:18rem;
+  }
+  .BacktoLoginDiv{
+    text-align: center;
+  }
+
+
 }
 
 /* ================================

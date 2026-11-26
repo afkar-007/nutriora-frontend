@@ -142,12 +142,14 @@ function ClientHome() {
     if (!profileData) {
     return (
       <>
-        <Link onClick={(e)=>blockUser(e)} to="/">
+      <div className="BackToLoginDiv">
+        <Link className="BacktoLogin" onClick={(e)=>blockUser(e)} to="/">
           <i className="bi bi-arrow-left" />
           Back to Login
         </Link>
 
         <div className="client-profile-status">Something went wrong...</div>
+        </div>
       </>
     );
   }
