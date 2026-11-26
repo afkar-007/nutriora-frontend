@@ -266,7 +266,7 @@ function FoodHabits() {
     return (
       <div className="body-profile-status">
         <img src={paws} alt="Loading..." className="profile-loading-gif" />
-        <h3>Loading </h3>
+        <h3>Loading... </h3>
         <p></p>
       </div>
     );
