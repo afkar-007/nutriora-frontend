@@ -193,6 +193,15 @@ async function checkbodytype() {
 
   return (
     <section className="body-profile">
+
+       <button
+        type="button"
+        className="body-back-home"
+        onClick={() => navigate("/client/profile")}
+      >
+        <i className="bi bi-arrow-left"></i>
+        <span>Back</span>
+      </button>
       <div className="body-profile-heading">
         <div>
           <span className="body-profile-eyebrow">YOUR WELLNESS PROFILE</span>
@@ -204,14 +213,7 @@ async function checkbodytype() {
           <i className="bi bi-rulers"></i>
         </span>
       </div>
-      <button
-        type="button"
-        className="body-back-home"
-        onClick={() => navigate("/client/profile")}
-      >
-        <i className="bi bi-arrow-left"></i>
-        <span>Back to Home</span>
-      </button>
+     
 
       {bmi && (
   <div className="body-bmi-card">

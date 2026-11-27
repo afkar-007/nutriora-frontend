@@ -166,7 +166,7 @@ function ClientLifestyle() {
         onClick={() => navigate("/client/profile")}
       >
         <i className="bi bi-arrow-left"></i>
-        Back to Home
+        Back 
       </button>
 
       <div className="lifestyle-profile-heading">

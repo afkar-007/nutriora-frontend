@@ -168,7 +168,7 @@ function ClientFoodHabits() {
         onClick={() => navigate("/client/profile")}
       >
         <i className="bi bi-arrow-left"></i>
-        <span>Back to Home</span>
+        <span>Back </span>
       </button>
 
       <div className="food-profile-heading">

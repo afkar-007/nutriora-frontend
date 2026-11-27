@@ -112,7 +112,7 @@ function ClientPersonalDetails() {
           onClick={() => navigate("/client/profile")}
         >
           <i className="bi bi-arrow-left"></i>
-          Back to Home
+          Back 
         </button>
 
         <span className="client-profile-eyebrow">
