@@ -35,6 +35,56 @@
 
 }
 
+.nutrition-back-btn1{
+    display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 12px 20px;
+  margin-bottom: 25px;
+
+  background: #ffffff;
+  color: #526d53;
+
+  border: 1px solid #dce6d8;
+  border-radius: 14px;
+
+  font-size: 14px;
+  font-weight: 600;
+
+  cursor: pointer;
+  transition: all 0.25s ease;
+
+}
+
+
+.nutrition-back-btn1 i {
+  font-size: 17px;
+  transition: transform 0.25s ease;
+}
+
+.nutrition-back-btn1:hover {
+  background: #58785a;
+  color: #ffffff;
+  border-color: #58785a;
+  box-shadow: 0 6px 18px rgba(70, 103, 73, 0.16);
+}
+
+.nutrition-back-btn1:hover i {
+  transform: translateX(-4px);
+}
+
+.nutrition-back-btn1:active {
+  transform: scale(0.97);
+}
+
+
+
+
+
+
+
+
 .nutrition-back-btn i {
   font-size: 17px;
   transition: transform 0.25s ease;

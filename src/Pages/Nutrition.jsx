@@ -183,7 +183,7 @@ function Nutrition() {
       <div className="client-home-page">
         <button
           type="button"
-          className="nutrition-back-btn"
+          className="nutrition-back-btn1"
           onClick={() => navigate("/clientHome")}
         >
           <i className="bi bi-arrow-left"></i>
